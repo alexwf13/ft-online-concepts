@@ -40,7 +40,7 @@ window.addEventListener('scroll', redrawHeader, {passive:true});
 // Adapted from the author's separate pre-exercise messages; these are not live replies.
 const scenarios = [
   { name: 'Главное движение', cue: $('#cue').textContent },
-  { name: 'В рабочем темпе', cue: 'После плеч отдохни чуть дольше. Осталось два движения на ноги. Жми в рабочем темпе. Сильно не упирайся, но и в лёгкую прогулку не превращай.' }
+  { name: 'В рабочем темпе', cue: 'После плеч отдохни чуть дольше. Осталось два движения на ноги. Сильно не упирайся, но и в лёгкую прогулку жим не превращай.' }
 ];
 const contexts = all('[data-context]');
 contexts.forEach((button,i) => button.addEventListener('click', () => {
@@ -55,7 +55,7 @@ contexts.forEach((button,i) => button.addEventListener('click', () => {
 
 const answers = [
   $('#answer').textContent,
-  'Допустим, в карточке стоит 8–12 повторений. Если уверенно делаешь 13 с хорошей техникой, попробуй вес чуть больше. Не получается и восьми чистых? На следующий подход возьми поменьше.',
+  'Смотри на число повторений. Если в карточке 8–12, подбери вес, с которым столько и сделаешь чисто. Уверенно выходит 13? Попробуй вес побольше. Не получается и восьми — возьми полегче.',
   'В профиле можно отметить плечи, локти, поясницу или колени. Например, если отметишь плечи, бот исключит движения с высокой нагрузкой на них. Какие нагрузки тебе разрешены, обсуди с врачом.',
   'Тренируешься два-три раза в неделю уже два месяца, высыпаешься, добираешь белок, а результат стоит на месте? Напиши мне, помогу разобраться.'
 ];
@@ -153,11 +153,10 @@ function showStage(stage, refocus = '') {
   const program=programs[state.program];
   preview.innerHTML = stage===0 ? profileView() : stage===1 ? planView(program) : state.done ? finishView(program) : exerciseView(program);
   animate(preview);
-  if (refocus && window.innerHeight < 745) {
+  if (refocus) {
     const device=$('#device');
-    if(device.getBoundingClientRect().top < header.offsetHeight) device.scrollIntoView({block:'start'});
-  }
-  if(refocus){
+    const top=device.getBoundingClientRect().top;
+    if (top < header.offsetHeight) window.scrollBy({top:top-header.offsetHeight-12});
     const target=preview.querySelector(refocus) || preview.querySelector('button');
     target?.focus({preventScroll:true});
   }

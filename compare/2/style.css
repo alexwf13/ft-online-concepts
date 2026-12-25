@@ -21,7 +21,7 @@ p,h1,h2,h3,ul,ol,figure{margin:0}
 b,strong{font-weight:650}
 img{display:block;max-width:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
-button,summary{cursor:pointer;color:inherit;letter-spacing:inherit;font:inherit;letter-spacing:inherit}
+button,summary{cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit}
 button{border:0;background:none;padding:0}
 a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:3px solid #6398ff;outline-offset:4px}
@@ -128,10 +128,10 @@ h3{font-size:clamp(1.55rem,2.25vw,2.15rem);line-height:1.12;letter-spacing:-.05e
 .screen-link{display:flex;gap:.6rem;align-items:center;font-weight:565;margin-top:1.65rem;font-size:1rem;min-height:2.8rem;text-align:left}
 .screen-link .icon{width:1.15em;height:1.15em}
 .screen-link:hover{text-decoration:underline;text-underline-offset:4px}
-.stage{position:relative;isolation:isolate;display:grid;place-items:center;overflow:clip;border-radius:var(--radius);padding:2.65rem 1.5rem;background:var(--neon)}
-.stage:before,.stage:after{position:absolute;content:"";width:17%;height:170%;transform:skew(-27deg);top:-35%;left:21%;background:#fff4;z-index:-1}
+.stage{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;overflow:clip;border-radius:var(--radius);padding:2.65rem 1.5rem;background:var(--neon)}
+.stage:before,.stage:after{position:absolute;content:"";width:17%;height:100%;transform:skew(-27deg);top:0;left:21%;background:#fff4;z-index:-1}
 .stage:after{left:44%;background:#ffffff40}
-.device{width:min(100%,21.5rem);background:#e8eae4;border-radius:2.6rem;border:7px solid #121310;box-shadow:0 0 0 2px #81847a,0 1px 0 3px #33352d,0 31px 48px -23px #11140388;display:flex;flex-direction:column;overflow:clip;min-height:38.8rem}
+.device{width:min(100%,21.5rem);background:#e8eae4;border-radius:2.6rem;border:7px solid #121310;box-shadow:0 0 0 2px #81847a,0 1px 0 3px #33352d,0 31px 48px -23px #11140388;display:flex;flex-direction:column;overflow:hidden;overflow:clip;min-height:38.8rem}
 .device-head{display:flex;gap:.7rem;align-items:center;padding:1.3rem 1.05rem .9rem;background:#fff}
 .bot-badge{inline-size:2.45rem;aspect-ratio:1;display:grid;place-items:center;background:#141512;border-radius:100%;flex:none}
 .bot-badge svg{color:var(--neon);width:68%;height:64%}
@@ -236,16 +236,6 @@ dialog::backdrop{background:rgba(8,9,7,.78);backdrop-filter:blur(6px)}
 #trial li:before{content:counter(steps);display:grid;place-items:center;border-radius:50%;width:1.7rem;height:1.7rem;flex:none;font-size:.93rem;font-weight:600;background:var(--neon)}
 #trial p{font-size:.97rem;line-height:1.45;color:var(--muted);margin:1.35rem 0 1.1rem}
 #trial .btn{width:100%;font-size:1.03rem;padding-inline:1rem;min-height:3.45rem}
-#trial .choice{border:1px solid var(--line);padding:1rem;gap:.6rem}
-#trial .choice:hover{background:var(--neon)}
-#trial .choice+.choice{margin-top:.6rem}
-#trial .choice strong{font-size:1.07rem}
-#trial .choice small{font-size:.9rem}
-#trial .question-options{display:grid;gap:.6rem}
-#trial .question-options button{padding:1rem;text-align:left;border-radius:1rem;background:var(--paper);font-size:1.08rem;font-weight:530}
-#trial .question-options button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px;background:#eeffd1}
-#trial .tip{padding:1rem 0;margin:0;color:var(--ink);font-size:1.1rem}
-#trial .text-button{display:block;margin:1rem auto 0;font-weight:560;min-height:2.4rem;text-decoration:underline;text-underline-offset:4px}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  dialog[open],.guide-steps button[aria-pressed=true] small,details[open] p,.fresh{animation:enter .29s var(--ease) both}
@@ -394,6 +384,8 @@ dialog::backdrop{background:rgba(8,9,7,.78);backdrop-filter:blur(6px)}
   .caption{text-align:center;margin-top:.5rem;text-wrap:balance}
   .hero-wrap{padding-bottom:2.1rem}
   .hero-copy .lead{text-wrap:pretty}
+  .topics>div{display:grid;grid-template-columns:1fr 1.1fr}
+  .topics button{padding-inline:.45rem}
   .example .segmented{display:grid;grid-template-columns:1.28fr 1fr}
   .example .segmented button{font-size:.96rem;padding:.8rem .1rem}
   .coach-line{min-height:10.2rem}
@@ -423,7 +415,7 @@ dialog::backdrop{background:rgba(8,9,7,.78);backdrop-filter:blur(6px)}
   .stage{margin-inline:-.5rem}
   .guide-steps button{font-size:.89rem}
   .guide-steps{padding-bottom:7.55rem}
-  .topics button{font-size:.92rem;padding:.7rem .75rem}
+  .topics button{font-size:.91rem;padding:.7rem .24rem}
   .price-card{padding:1.8rem 1.1rem}
   .price-card .btn{font-size:.955rem}
   .rates b{font-size:1.31rem}
