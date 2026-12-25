@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="FT online — вариант 3">
+  <meta property="og:description" content="Интерактивный прототип тренировок в зале с Александром Елисеевым.">
+  <meta property="og:url" content="https://alexwf13.github.io/ft-online-concepts/compare/kit/">
+  <meta property="og:image" content="https://alexwf13.github.io/ft-online-concepts/compare/kit/assets/trainer-gym.jpg">
+  <title>FT online — силовые тренировки в зале в Telegram с комментариями тренера</title>
+  <meta name="description" content="Telegram-бот тренера Александра Елисеева для силовых тренировок в зале. Комментарии к каждому упражнению в контексте тренировки, короткие видео техники и профиль под твои ограничения. 10 дней бесплатно без карты.">
+  <meta name="theme-color" content="#F5F5F2">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FT online — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#111316"/>
+            <path d="M7.5 10H16.5V12.6H10.5V15.1H15.4V17.6H10.5V22.5H7.5V10Z" fill="#FFFFFF"/>
+            <path d="M17.2 10H25V12.6H22.6V22.5H19.6V12.6H17.2V10Z" fill="#E85A26"/>
+          </svg>
+        </span>
+        <span class="brand-name">FT online</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навигация по странице">
+        <a href="#how">Как работает</a>
+        <a href="#profile">Под тебя</a>
+        <a href="#coach">Тренер</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <a class="btn btn-sm btn-ink" href="#pricing" data-cta="header">
+        <svg class="ic-tg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21.2 4.6L2.8 11.7C1.5 12.2 1.5 13 2.6 13.3L7.3 14.8L18.2 7.9C18.7 7.6 19.2 7.8 18.8 8.1L10 16.1L9.6 21C10.1 21 10.3 20.8 10.6 20.5L12.9 18.3L17.6 21.8C18.5 22.3 19.1 22 19.3 21L22.4 6.2C22.7 4.9 21.9 4.3 21.2 4.6Z" fill="currentColor"/>
+        </svg>
+        <span>10 дней бесплатно</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="coach-chip">
+            <img src="assets/trainer-face.jpg" alt="Александр Елисеев" width="36" height="36" fetchpriority="high">
+            <span><strong>Александр Елисеев</strong> · 18 лет в зале</span>
+          </div>
+
+          <h1 class="hero-title">Открыл Telegram и знаешь, что делать в зале сегодня</h1>
+
+          <p class="hero-lead">
+            Бот ведёт тебя по тренировке от первого подхода до последнего. Видео техники, подходы, отдых и мой комментарий под сегодняшнюю задачу.
+          </p>
+
+          <div class="hero-actions" id="hero-cta-anchor">
+            <a class="btn btn-lg btn-accent" href="#pricing" data-cta="hero">
+              <svg class="ic-tg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21.2 4.6L2.8 11.7C1.5 12.2 1.5 13 2.6 13.3L7.3 14.8L18.2 7.9C18.7 7.6 19.2 7.8 18.8 8.1L10 16.1L9.6 21C10.1 21 10.3 20.8 10.6 20.5L12.9 18.3L17.6 21.8C18.5 22.3 19.1 22 19.3 21L22.4 6.2C22.7 4.9 21.9 4.3 21.2 4.6Z" fill="currentColor"/>
+              </svg>
+              <span>Попробовать 10 дней бесплатно</span>
+            </a>
+            <p class="hero-note">Без карты · настройка профиля за 2 минуты · всё внутри Telegram</p>
+          </div>
+        </div>
+
+        <!-- Clean Realistic Phone Mockup (interactive replace demo!) -->
+        <div class="hero-visual">
+          <div class="phone-frame" aria-label="Пример экрана бота FT online в Telegram">
+            <div class="phone-status" aria-hidden="true">
+              <span>19:14</span>
+              <span class="phone-island"></span>
+              <span class="phone-signal">5G</span>
+            </div>
+
+            <div class="tg-topbar">
+              <div class="tg-avatar">FT</div>
+              <div class="tg-meta">
+                <div class="tg-title">Fitness_trainer_online</div>
+                <div class="tg-sub">бот</div>
+              </div>
+              <span class="tg-live-pill">Тренировка 1</span>
+            </div>
+
+            <div class="tg-chat" id="hero-chat">
+              <!-- Real Coach Contextual Comment -->
+              <div class="tg-bubble tg-bubble-coach">
+                <div class="tg-bubble-label">
+                  <img src="assets/trainer-face.jpg" alt="" width="20" height="20">
+                  <span>Комментарий Сани к этому движению</span>
+                </div>
+                <p id="hero-ex-comment">Вторым движением на грудь сделаем бабочку в пэк дэк. После жимов самое то. Держи локти чуть выше кистей, своди за счёт усилия груди, не рывком.</p>
+                <span class="tg-time">19:14</span>
+              </div>
+
+              <!-- Real Exercise Card -->
+              <div class="tg-bubble tg-bubble-card">
+                <div class="tg-video-preview">
+                  <img src="assets/trainer-gym.jpg" alt="Александр Елисеев показывает технику в зале" width="1200" height="800" fetchpriority="high">
+                  <span class="tg-video-badge">
+                    <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+                      <path d="M1 1.2L9 6L1 10.8V1.2Z" fill="currentColor"/>
+                    </svg>
+                    <span id="hero-ex-dur">0:48 · видео техники</span>
+                  </span>
+                </div>
+
+                <div class="tg-card-body">
+                  <div class="tg-ex-name" id="hero-ex-name">Сведения в тренажёре «бабочка»</div>
+                  <div class="tg-ex-sets" id="hero-ex-sets">15–20 повторений × 3 подхода</div>
+
+                  <dl class="tg-ex-specs">
+                    <div>
+                      <dt>Отдых</dt>
+                      <dd id="hero-ex-rest">75–90 сек</dd>
+                    </div>
+                    <div>
+                      <dt>Фокус</dt>
+                      <dd id="hero-ex-focus">Грудь</dd>
+                    </div>
+                    <div>
+                      <dt>Ошибки</dt>
+                      <dd id="hero-ex-errors">Опущенные локти, рывки корпусом</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="tg-inline-kb" aria-label="Демо-кнопки управления упражнением">
+                  <button type="button" class="tg-btn tg-btn-icon" id="hero-like-btn" aria-pressed="false" title="Упражнение нравится">
+                    <span aria-hidden="true">👍</span>
+                    <span class="sr-only">Лайк</span>
+                  </button>
+                  <button type="button" class="tg-btn tg-btn-swap" id="hero-swap-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M17 2L21 6L17 10M3 11V9C3 7.34315 4.34315 6 6 6H21M7 22L3 18L7 14M21 13V15C21 16.6569 19.6569 18 18 18H3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Заменить</span>
+                  </button>
+                  <button type="button" class="tg-btn tg-btn-done" id="hero-done-btn" aria-pressed="false">
+                    <span>Сделано ✓</span>
+                  </button>
+                </div>
+              </div>
+              <p class="tg-hint" id="hero-demo-hint">Нажми «Заменить» — посмотри, как бот меняет занятый тренажёр</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proof Strip -->
+      <div class="container">
+        <ul class="proof-strip" aria-label="Ключевые факты о FT online">
+          <li>
+            <strong>18 лет</strong>
+            <span>практики в зале и профильное образование</span>
+          </li>
+          <li>
+            <strong>3 года</strong>
+            <span>ручной сборки бота, не генерация ИИ</span>
+          </li>
+          <li>
+            <strong>200+ видео</strong>
+            <span>разбор техники и частых ошибок в реальном зале</span>
+          </li>
+          <li>
+            <strong>Офлайн в зале</strong>
+            <span>план и ролики работают без мобильной связи</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. THE DIFFERENCE: 3 BUTTERFLIES (DARK ANCHOR SECTION) -->
+    <section class="section section-dark" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-light">В чём отличие</p>
+          <h2 class="section-title">Одно упражнение. Три разные задачи.</h2>
+          <p class="section-lead">
+            Обычный трекер или нейросеть просто дают название тренажёра. В FT online перед карточкой приходит мой комментарий именно под сегодняшнюю тренировку. Посмотри на примере обычной «бабочки».
+          </p>
+        </div>
+
+        <!-- Accessible Single-Row Scrollable Tab Switcher (MWG Tabs Pattern) -->
+        <div class="butterfly-demo">
+          <div class="tablist-wrap">
+            <div
+              class="tablist"
+              role="tablist"
+              focusgroup="tablist nomemory"
+              aria-label="Три контекста одного упражнения"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="tab-start"
+                class="tab-btn"
+                aria-selected="true"
+                focusgroupstart
+                data-tab="start"
+              >
+                <span class="tab-step">01</span>
+                <span>Старт на грудь</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-mid"
+                class="tab-btn"
+                aria-selected="false"
+                data-tab="mid"
+              >
+                <span class="tab-step">02</span>
+                <span>После тяжёлых жимов</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-end"
+                class="tab-btn"
+                aria-selected="false"
+                data-tab="end"
+              >
+                <span class="tab-step">03</span>
+                <span>Финал тренировки</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Panels (no padding/border on tabpanel itself, inner wrapper inside, stacked in same grid cell) -->
+          <div class="tabpanels-stack">
+            <!-- Panel 1 -->
+            <div role="tabpanel" id="panel-start" aria-labelledby="tab-start" tabindex="0">
+              <div class="butterfly-grid">
+                <div class="coach-quote-card">
+                  <div class="quote-head">
+                    <img src="assets/trainer-face.jpg" alt="Александр Елисеев" width="40" height="40">
+                    <div>
+                      <div class="quote-author">Саня · комментарий перед упражнением</div>
+                      <div class="quote-meta">Реальный текст из базы FT online</div>
+                    </div>
+                  </div>
+                  <blockquote class="quote-text">
+                    «Бицепс сделали, дальше 4 движения на грудные. Движения достаточно простые. Твоя задача держать ровный темп, ориентируйся на время отдыха между подходами, которое я расписал. Стартуем с бабочки. Держи локти чуть выше кисти, своди на выдохе, сделай до хорошего жжения в грудных, потерпи боль.»
+                  </blockquote>
+                </div>
+
+                <div class="context-card">
+                  <div class="context-label">Тренажёр тот же · «Сведения в бабочке»</div>
+                  <h3 class="context-title">Задаёт темп на весь блок</h3>
+                  <p class="context-desc">
+                    Ты с самого начала понимаешь, что впереди ещё 3 упражнения на грудь, поэтому не жжёшь силы впустую, держишь темп и предварительно включаешь грудные.
+                  </p>
+                  <div class="context-pills">
+                    <span>Ровный темп</span>
+                    <span>15–20 повторений × 3</span>
+                    <span>До жжения</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div role="tabpanel" id="panel-mid" aria-labelledby="tab-mid" hidden="until-found">
+              <div class="butterfly-grid">
+                <div class="coach-quote-card">
+                  <div class="quote-head">
+                    <img src="assets/trainer-face.jpg" alt="Александр Елисеев" width="40" height="40">
+                    <div>
+                      <div class="quote-author">Саня · комментарий перед упражнением</div>
+                      <div class="quote-meta">Реальный текст из базы FT online</div>
+                    </div>
+                  </div>
+                  <blockquote class="quote-text">
+                    «Вторым движением на грудь сделаем бабочку в пэк дэк. Это изоляция, которая хорошо доработает грудную мышцу. После жимов самое то. Сделай разминочный подход на пятнадцать повторений с лёгким весом. Таз и лопатки прижми к спинке. Держи локти чуть выше кистей, как на видео. Своди руки за счёт усилия груди, не рывком.»
+                  </blockquote>
+                </div>
+
+                <div class="context-card">
+                  <div class="context-label">Тренажёр тот же · «Сведения в бабочке»</div>
+                  <h3 class="context-title">Дорабатывает после базы без травм</h3>
+                  <p class="context-desc">
+                    Объясняет, зачем изоляция стоит именно после жимов, и страхует технику на фоне усталости, чтобы не начал дёргать корпусом.
+                  </p>
+                  <div class="context-pills">
+                    <span>1 разминочный + 3 рабочих</span>
+                    <span>Строго без рывков</span>
+                    <span>Изоляция груди</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3 -->
+            <div role="tabpanel" id="panel-end" aria-labelledby="tab-end" hidden="until-found">
+              <div class="butterfly-grid">
+                <div class="coach-quote-card">
+                  <div class="quote-head">
+                    <img src="assets/trainer-face.jpg" alt="Александр Елисеев" width="40" height="40">
+                    <div>
+                      <div class="quote-author">Саня · комментарий перед упражнением</div>
+                      <div class="quote-meta">Реальный текст из базы FT online</div>
+                    </div>
+                  </div>
+                  <blockquote class="quote-text">
+                    «Закончим тренировку сведениями на бабочке. Наша задача хорошо их напампить, прочувствовать каждое повторение. Сделай три плотных подхода, ближе к двадцати пяти повторениям. Ну вот и всё. Сегодня хорошо покачали. Хорошо поешь, выспись и дай мышцам восстановиться.»
+                  </blockquote>
+                </div>
+
+                <div class="context-card">
+                  <div class="context-label">Тренажёр тот же · «Сведения в бабочке»</div>
+                  <h3 class="context-title">Памп-добивка и закрытие занятия</h3>
+                  <p class="context-desc">
+                    Здесь вес ниже, повторений больше, а в конце Саня закрывает тренировку целиком и напоминает про белок и восстановление.
+                  </p>
+                  <div class="context-pills">
+                    <span>Памп-финиш</span>
+                    <span>Ближе к 25 × 3</span>
+                    <span>Закрытие тренировки</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Layers of Every Exercise -->
+        <div class="layers-grid">
+          <article class="layer-card">
+            <span class="layer-num">01</span>
+            <h3>Комментарий к моменту</h3>
+            <p>Приходит перед карточкой. Подскажет, где сделать разминочный, где идти в отказ, а где придержать темп и поберечь плечи.</p>
+          </article>
+          <article class="layer-card">
+            <span class="layer-num">02</span>
+            <h3>Короткое видео техники</h3>
+            <p>Ролик 30–60 секунд из реального зала. Показываю, как сесть, куда вести локти и как держать корпус. Посмотрел между подходами и сделал.</p>
+          </article>
+          <article class="layer-card">
+            <span class="layer-num">03</span>
+            <h3>Карточка и кнопка замены</h3>
+            <p>Подходы, вилка повторений, отдых, дыхание и частые ошибки на одном экране. Тренажёр занят — нажми «Заменить», бот выдаст аналог.</p>
+          </article>
+        </div>
+
+        <!-- Compact System Pillars -->
+        <div class="system-bar" aria-label="За счёт чего растёт результат">
+          <div class="system-item">
+            <h4>Проверенная классика</h4>
+            <p>Силовые методики старой и новой школы в правильной пропорции, без модной чепухи и случайных упражнений.</p>
+          </div>
+          <div class="system-item">
+            <h4>Прогрессия рабочих весов</h4>
+            <p>У каждого движения вилка повторений (например 8–12). Сделал больше 12 чисто — добавляешь вес. Меньше 8 — скидываешь.</p>
+          </div>
+          <div class="system-item">
+            <h4>Гид по питанию внутри</h4>
+            <p>Понятная схема на набор и сушку с примерами обычной еды. Без голодовок и жизни на курице с огурцами.</p>
+          </div>
+          <div class="system-item">
+            <h4>Заминки по желанию</h4>
+            <p>Если остались силы после основной тренировки, можно добрать осанку, пресс, здоровую поясницу или ягодицы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE PROFILE & SITUATIONS -->
+    <section class="section section-light" id="profile">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Тренировочный профиль</p>
+          <h2 class="section-title">Под твои вводные, а не одна программа на всех</h2>
+          <p class="section-lead">
+            Перед первой тренировкой бот задаст 4 коротких вопроса. Нажми на любую ситуацию ниже и посмотри, как именно я подстрою план.
+          </p>
+        </div>
+
+        <div class="workbench">
+          <div class="workbench-controls">
+            <div class="chip-group">
+              <div class="chip-group-label">Параметры профиля</div>
+              <div class="chip-list" role="group" aria-label="Параметры профиля">
+                <button type="button" class="sit-chip" data-sit="injuries" aria-pressed="true">Травмы: поясница, колени, плечи</button>
+                <button type="button" class="sit-chip" data-sit="under18" aria-pressed="false">Возраст до 18 лет</button>
+                <button type="button" class="sit-chip" data-sit="over50" aria-pressed="false">Возраст 50+</button>
+                <button type="button" class="sit-chip" data-sit="beginner" aria-pressed="false">Без опыта в зале</button>
+              </div>
+            </div>
+
+            <div class="chip-group">
+              <div class="chip-group-label">Частые ситуации в зале</div>
+              <div class="chip-list" role="group" aria-label="Частые ситуации в зале">
+                <button type="button" class="sit-chip" data-sit="technique" aria-pressed="false">Плохая техника</button>
+                <button type="button" class="sit-chip" data-sit="plateau" aria-pressed="false">Застрял на одних весах</button>
+                <button type="button" class="sit-chip" data-sit="chaos" aria-pressed="false">Тренировки хаотичны</button>
+                <button type="button" class="sit-chip" data-sit="busy" aria-pressed="false">Занят тренажёр</button>
+              </div>
+            </div>
+
+            <div class="profile-summary" aria-label="Какие настройки есть внутри бота">
+              <div class="profile-summary-title">Настраивается за 2 минуты при старте</div>
+              <ul class="profile-meta-list">
+                <li><strong>Пол</strong> М / Ж</li>
+                <li><strong>Возраст</strong> до 18 / 18+ / 50+</li>
+                <li><strong>Стаж</strong> без опыта / до 3 мес / 3+ мес</li>
+                <li><strong>Ограничения</strong> колени, поясница, плечи, локти</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="workbench-answer" aria-live="polite" aria-atomic="true">
+            <div class="answer-top">
+              <img src="assets/trainer-face.jpg" alt="Александр Елисеев" width="44" height="44" loading="lazy">
+              <div>
+                <div class="answer-badge" id="sit-tag">Профиль · ограничения</div>
+                <h3 class="answer-heading" id="sit-title">Травмы: поясница, колени, плечи, локти</h3>
+              </div>
+            </div>
+
+            <p class="answer-text" id="sit-body">
+              Отмечаешь проблемные зоны в профиле, и я убираю из выдачи упражнения с травмоопасной нагрузкой на эти области. Если какое-то движение всё равно даёт дискомфорт, жмёшь «Заменить» и сразу получаешь безопасный аналог.
+            </p>
+
+            <div class="answer-action-row">
+              <div class="answer-effect" id="sit-effect">
+                <span>В боте:</span> исключаются рискованные нагрузки на выбранные зоны + работает кнопка «Заменить»
+              </div>
+            </div>
+
+            <p class="medical-note">
+              FT online — тренировочный помощник, а не врач. Если болит прямо сейчас, сначала покажись специалисту.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COACH & PERSONAL REVIEW -->
+    <section class="section section-white" id="coach">
+      <div class="container">
+        <div class="coach-grid">
+          <div class="coach-photo-wrap">
+            <img
+              src="assets/trainer-gym.jpg"
+              alt="Александр Елисеев в тренажёрном зале с гантелями"
+              width="1200"
+              height="800"
+              loading="lazy"
+            >
+            <div class="coach-photo-caption">
+              <strong>Александр Елисеев</strong>
+              <span>Тренер и автор FT online</span>
+            </div>
+          </div>
+
+          <div class="coach-content">
+            <p class="eyebrow">Кто ведёт тренировки</p>
+            <h2 class="section-title">Живой тренер, а не безликий алгоритм</h2>
+            <p class="coach-sub">Ученики зовут меня просто Саня.</p>
+            <p class="coach-text">
+              Я не придумывал «секретную авторскую методику». За 18 лет работы в зале я собрал в один бот классические силовые подходы с сильной базой и три года вручную расписывал связки, комментарии и разборы техники, чтобы ты тренировался так, будто я стою рядом.
+            </p>
+
+            <ul class="coach-facts">
+              <li>
+                <strong>18 лет практики</strong>
+                <span>Новички, опытные, подростки, клиенты 50+, восстановление после перерыва и спортсмены.</span>
+              </li>
+              <li>
+                <strong>Профильное образование</strong>
+                <span>Факультет физической культуры, государственный педагогический университет.</span>
+              </li>
+              <li>
+                <strong>Свои видео и логика</strong>
+                <span>Сам показываю технику и типовые ошибки, без нейросетевых болванчиков и чужих стоков.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Personal Review Callout -->
+        <div class="review-callout">
+          <div class="review-callout-copy">
+            <div class="review-pill">Личный разбор · входит в подписку</div>
+            <blockquote class="review-quote">
+              «Занимаешься стабильно два или три раза в неделю в течение двух месяцев, добираешь белок и сон, а результат не двигается? Напиши мне, я лично разберу, что поменять в тренировках, технике или питании.»
+            </blockquote>
+            <p class="review-note">
+              Персональное ведение 24/7 в подписку не входит, но один на один с застоем ты не останешься.
+            </p>
+          </div>
+          <div class="review-callout-action">
+            <a class="btn btn-md btn-outline" href="#pricing" data-cta="trainer">
+              <span>Написать Сане в Telegram</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRICING (10 DAYS DEMO AS HERO!) -->
+    <section class="section section-light" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Доступ и тарифы</p>
+          <h2 class="section-title">Сначала проверь в зале бесплатно</h2>
+          <p class="section-lead">
+            За 10 дней успеешь сходить на 3–5 тренировок и сравнить со своими обычными. Понравится — выберешь тариф прямо в боте.
+          </p>
+        </div>
+
+        <ol class="steps-row" aria-label="Как начать за три шага">
+          <li>
+            <span class="step-num">01</span>
+            <span>Нажимаешь кнопку ниже, открывается бот в Telegram</span>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <span>Отвечаешь на 4 вопроса профиля за 2 минуты</span>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <span>Получаешь первую тренировку и идёшь в зал</span>
+          </li>
+        </ol>
+
+        <div class="pricing-grid">
+          <!-- HERO CARD: DEMO 0 ₽ -->
+          <article class="price-card price-card-featured">
+            <div class="price-top">
+              <span class="price-tag price-tag-accent">Начни здесь</span>
+              <h3>Демо-доступ</h3>
+            </div>
+            <div class="price-value">
+              <strong>0 ₽</strong>
+              <span>10 дней полного доступа</span>
+            </div>
+            <p class="price-desc">
+              Без привязки карты и автосписаний. Все тренировки, видео техники, гид по питанию и замены упражнений открыты сразу.
+            </p>
+            <a class="btn btn-lg btn-accent btn-full" href="#top" data-cta="pricing_demo">
+              <svg class="ic-tg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21.2 4.6L2.8 11.7C1.5 12.2 1.5 13 2.6 13.3L7.3 14.8L18.2 7.9C18.7 7.6 19.2 7.8 18.8 8.1L10 16.1L9.6 21C10.1 21 10.3 20.8 10.6 20.5L12.9 18.3L17.6 21.8C18.5 22.3 19.1 22 19.3 21L22.4 6.2C22.7 4.9 21.9 4.3 21.2 4.6Z" fill="currentColor"/>
+              </svg>
+              <span>Попробовать 10 дней бесплатно</span>
+            </a>
+          </article>
+
+          <!-- 1 MONTH -->
+          <article class="price-card">
+            <div class="price-top">
+              <span class="price-tag">После демо</span>
+              <h3>1 месяц</h3>
+            </div>
+            <div class="price-value">
+              <strong>1 290 ₽</strong>
+              <span>в месяц</span>
+            </div>
+            <p class="price-desc">
+              Полный доступ к тренировкам, видео, гиду по питанию и личному разбору. Удобно, если хочешь продлевать помесячно.
+            </p>
+            <a class="btn btn-md btn-outline btn-full" href="#top" data-cta="pricing_1m">
+              <span>Выбрать в Telegram</span>
+            </a>
+          </article>
+
+          <!-- 3 MONTHS -->
+          <article class="price-card">
+            <div class="price-top">
+              <span class="price-tag price-tag-muted">Выгоднее · 997 ₽/мес</span>
+              <h3>3 месяца</h3>
+            </div>
+            <div class="price-value">
+              <strong>2 990 ₽</strong>
+              <span>вместо 3 870 ₽</span>
+            </div>
+            <p class="price-desc">
+              Экономия 880 ₽ за квартал. За три месяца системных тренировок прогресс уже чётко виден и в зеркале, и в рабочих весах.
+            </p>
+            <a class="btn btn-md btn-outline btn-full" href="#top" data-cta="pricing_3m">
+              <span>Выбрать в Telegram</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="price-footer-bar">
+          <div class="price-included">
+            <strong>Во всех тарифах полный доступ:</strong> тренировки, видео техники, гид по питанию и личный разбор при застое.
+          </div>
+          <div class="price-compare">
+            Одна тренировка с персональным тренером стоит 1 500–3 000 ₽. Месяц FT online обходится дешевле одного занятия.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ (MWG Accessible Native Details Accordion) -->
+    <section class="section section-white" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Вопросы</p>
+          <h2 class="section-title" id="faq-heading">Коротко по делу</h2>
+          <p class="section-lead">Только то, что обычно останавливает перед первой тренировкой.</p>
+        </div>
+
+        <div class="accordion">
+          <details>
+            <summary>Нужно ли скачивать отдельное приложение?</summary>
+            <div class="details-body">
+              <p>Нет. Всё работает внутри Telegram, который у тебя уже стоит на телефоне. Открыл чат с ботом — и сразу видишь сегодняшнюю тренировку.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>А если в зале плохо ловит интернет?</summary>
+            <div class="details-body">
+              <p>Загрузи тренировку заранее дома или по Wi-Fi. В зале план, карточки, комментарии и видео откроются без сети.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Что будет через 10 дней? Деньги не спишутся сами?</summary>
+            <div class="details-body">
+              <p>Ничего не спишется. Карту при запуске демо ты не привязываешь. Если решишь продолжить, сам выберешь тариф и оплатишь внутри Telegram.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Нужен ли тренажёрный зал и что делать, если тренажёр занят?</summary>
+            <div class="details-body">
+              <p>Да, тренировки рассчитаны на зал со стандартным оборудованием. Если нужного тренажёра нет или на нём очередь, нажми «Заменить» — бот сразу выдаст равнозначный вариант под ту же мышцу.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Я новичок или у меня есть ограничения по здоровью. Подойдёт?</summary>
+            <div class="details-body">
+              <p>Да. Указываешь стаж и проблемные зоны (колени, поясница, плечи, локти) в профиле — бот оставит базовые движения и уберёт рискованную нагрузку. При острой боли или диагнозах сначала согласуй тренировки с врачом.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Сколько времени занимает одна тренировка?</summary>
+            <div class="details-body">
+              <p>Обычно 45–75 минут. Зависит от программы дня, темпа и загруженности зала.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="container">
+        <div class="final-cta-box">
+          <h2>Первая тренировка через две минуты</h2>
+          <p>
+            Открой бот в Telegram, заполни короткий профиль и проверь на ближайшем занятии, чем живая система тренера отличается от случайного набора упражнений.
+          </p>
+          <a class="btn btn-lg btn-accent" href="#pricing" data-cta="final">
+            <svg class="ic-tg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21.2 4.6L2.8 11.7C1.5 12.2 1.5 13 2.6 13.3L7.3 14.8L18.2 7.9C18.7 7.6 19.2 7.8 18.8 8.1L10 16.1L9.6 21C10.1 21 10.3 20.8 10.6 20.5L12.9 18.3L17.6 21.8C18.5 22.3 19.1 22 19.3 21L22.4 6.2C22.7 4.9 21.9 4.3 21.2 4.6Z" fill="currentColor"/>
+            </svg>
+            <span>Попробовать 10 дней бесплатно</span>
+          </a>
+          <p class="final-note">0 ₽ на 10 дней · без карты · отменить нечего</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>FT online</strong>
+        <span>Александр Елисеев</span>
+      </div>
+      <div class="footer-links">
+        <a href="#top" data-cta="footer_bot">Бот в Telegram</a>
+        <a href="#top" data-cta="footer_trainer">Написать Сане</a>
+        <a href="#top" data-doc="offer">Оферта</a>
+        <a href="#top" data-doc="privacy">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky CTA Bar -->
+  <div class="mobile-sticky" id="mobile-sticky" hidden>
+    <a class="btn btn-md btn-accent btn-full" href="#pricing" data-cta="sticky_mobile">
+      <svg class="ic-tg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21.2 4.6L2.8 11.7C1.5 12.2 1.5 13 2.6 13.3L7.3 14.8L18.2 7.9C18.7 7.6 19.2 7.8 18.8 8.1L10 16.1L9.6 21C10.1 21 10.3 20.8 10.6 20.5L12.9 18.3L17.6 21.8C18.5 22.3 19.1 22 19.3 21L22.4 6.2C22.7 4.9 21.9 4.3 21.2 4.6Z" fill="currentColor"/>
+      </svg>
+      <span>10 дней бесплатно в Telegram</span>
+    </a>
+  </div>
+
+  <!-- Accessible Persistent Toast Notification Region (MWG Popover Pattern) -->
+  <div class="toast-region" role="region" aria-label="Уведомления">
+    <div id="site-toast" class="toast" popover="manual">
+      <div class="toast-body">
+        <p id="toast-message"></p>
+        <button
+          type="button"
+          class="toast-close"
+          popovertarget="site-toast"
+          popovertargetaction="hide"
+          aria-label="Закрыть уведомление"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Screen reader fallback live region for browsers without ariaNotify() -->
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
