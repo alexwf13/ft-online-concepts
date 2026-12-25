@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Тренировки для зала с подсказками Александра Елисеева. Посмотри, как FT online подбирает упражнения, объясняет технику и помогает двигаться дальше.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="FT online — вариант 1">
+<meta property="og:description" content="Интерактивный прототип тренировок в зале с Александром Елисеевым.">
+<meta property="og:url" content="https://alexwf13.github.io/ft-online-concepts/compare/1/">
+<meta property="og:image" content="https://alexwf13.github.io/ft-online-concepts/compare/1/assets/cover.jpg">
+<title>FT online — твоя тренировка на сегодня</title>
+<link rel="icon" href="ft.svg">
+<link rel="preload" href="assets/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="monogram" viewBox="0 0 85 48"><path fill="currentColor" stroke="none" d="M12 1h34l-3 11H23l-1.9 7H39l-2.8 10.4H18.3L13.6 47H0zm37 0h36l-3 11H70L60.5 47H46.6L56 12H46z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.4c0-1 1.1-1.6 2-.99l11.9 7.48c.87.54.87 1.68 0 2.22L8.5 20.6c-.9.6-2 0-2-1z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5.4 5.3L20 6.5" stroke-width="2.3"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M20 10a8.4 8.4 0 0 0-14-4L3 9m0 0h6M3 9V3m1 11a8.4 8.4 0 0 0 14 4l3-3m0 0h-6m6 0v6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+<symbol id="dial" viewBox="0 0 24 24"><path d="M10 2h4m-2 0v3m0 4v4l2.5 2.5M19 7l1.4-1.5"/><circle cx="12" cy="13.5" r="8.5"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><path d="M20.89 3.71 2.7 10.74c-1.24.5-1.24 1.2-.21 1.53l4.65 1.45 10.76-6.8c.5-.31.97-.15.59.2l-8.7 7.85-.34 4.74c.56 0 .81-.26 1.11-.55l2.26-2.2 4.7 3.47c.86.48 1.47.23 1.71-.79L22.31 5.1c.31-1.28-.49-1.77-1.42-1.39Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<a class="skip" href="#training">К примеру тренировки</a>
+<main>
+<section class="hero dark" id="top">
+  <div class="hero-media"><img src="assets/cover.jpg" alt="" fetchpriority="high" width="1672" height="941"></div>
+  <header class="head wrap">
+    <a class="brand" href="#top" aria-label="FT online, начало страницы"><svg aria-hidden="true"><use href="#monogram"/></svg><i>online</i></a>
+    <nav id="nav" aria-label="Главное меню">
+      <a href="#training">Как это работает</a><a href="#profile">Подбор программы</a><a href="#coach">Тренер</a><a href="#price">Тарифы</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="head-cta" data-trial>Начать бесплатно</button>
+    <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><svg><use href="#bolt"/></svg></button>
+  </header>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="kicker"><span class="slashes" aria-hidden="true"></span>Фитнес-бот в Telegram</div>
+      <h1>Твоя тренировка<br>на сегодня<span class="period">.</span></h1>
+      <p class="intro">FT online подбирает упражнения для зала с&nbsp;учётом твоих целей, опыта и&nbsp;ограничений. К&nbsp;каждому&nbsp;— видео и&nbsp;подсказка тренера Александра Елисеева.</p>
+      <div class="main-action">
+        <button class="btn hot" data-trial>Попробовать 10 дней бесплатно</button>
+        <span class="subtle">Без карты и автосписаний</span>
+      </div>
+    </div>
+    <button class="teaser" data-tour aria-label="Как это работает: смотреть обзор за 24 секунды">
+      <span class="big-play"><svg><use href="#play"/></svg></span>
+      <span class="teaser-info">Как это работает<span>00:24</span></span>
+    </button>
+  </div>
+</section>
+
+<section class="work wrap section" id="training">
+  <div class="section-intro">
+    <div><div class="kicker"><span class="slashes"></span>Внутри бота</div>
+    <h2>Фрагмент тренировки<span class="period">.</span></h2></div>
+    <p>Пройди три упражнения. Посмотри технику, замени движение или&nbsp;нажми «Сделано», чтобы узнать, что&nbsp;дальше.</p>
+  </div>
+  <div id="selection" hidden><span></span><button class="inline" data-trial>Изменить</button></div>
+  <div class="work-grid" id="playground">
+    <div class="exercise-display">
+      <div class="work-picture"><img id="exercise-photo" src="assets/curl.jpg" width="1536" height="1024" loading="lazy" alt="Сгибание руки с гантелью">
+        <div class="work-progress"><span id="work-num">01 / 03</span><div class="segments"><i></i><i></i><i></i></div></div>
+        <button class="tech" id="tech"><span class="round"><svg><use href="#play"/></svg></span>Техника по шагам</button>
+      </div>
+      <div id="moves" class="moves" role="group" aria-label="Переключить упражнение"></div>
+    </div>
+    <div class="exercise-text">
+      <div id="task" aria-live="polite">
+        <h3 id="exercise-name">Подъём гантелей на бицепс</h3>
+        <div class="coach-says">
+          <img loading="lazy" src="assets/face.jpg" alt="" width="44" height="44">
+          <div><b>Александр Елисеев</b><p id="cue"></p></div>
+        </div>
+        <dl class="metrics">
+          <div><dt>Подходы</dt><dd id="sets"></dd></div>
+          <div><dt>Повторы</dt><dd id="reps"></dd></div>
+          <div><dt>Отдых</dt><dd id="rest"></dd></div>
+        </dl>
+        <p class="work-hint" id="hint"></p>
+      </div>
+      <div id="finish" hidden>
+        <div class="finish-icon"><svg><use href="#check"/></svg></div>
+        <h3 tabindex="-1">Ну вот и всё. Сегодня хорошо покачали.</h3>
+        <p>Так заканчивается фрагмент. В боте ты получишь целую тренировку под свой профиль.</p>
+        <button class="btn hot" data-trial>Попробовать бесплатно</button>
+      </div>
+      <div class="controls">
+        <button id="done" class="btn ink"><svg><use href="#check"/></svg><span>Сделано</span></button>
+        <button id="swap" class="btn plain"><svg><use href="#repeat"/></svg><span>Заменить</span></button>
+      </div>
+      <div class="status" role="status" id="work-status"></div>
+    </div>
+  </div>
+</section>
+
+<section class="contexts dark" id="context">
+  <div class="wrap contexts-in">
+    <div class="context-copy">
+      <div class="kicker"><span class="slashes"></span>Комментарий тренера</div>
+      <h2>Упражнение то же.<br>Задача другая<span class="period">.</span></h2>
+      <p>Сравни, что говорит Александр про&nbsp;«бабочку» в&nbsp;трёх разных тренировках.</p>
+      <div class="contexts-tabs" id="contexts-tabs" role="group" aria-label="Место упражнения в тренировке">
+        <button data-scene="0" aria-pressed="true">В начале</button><button data-scene="1" aria-pressed="false">После жимов</button><button data-scene="2" aria-pressed="false">В конце</button>
+      </div>
+    </div>
+    <div class="stage">
+      <img class="stage-img" loading="lazy" src="assets/pec.jpg" alt="Сведение рук в тренажёре «бабочка»" width="1536" height="1024">
+      <div class="stage-notes">
+        <p class="step-line"><span id="order"></span></p>
+        <blockquote id="phrase" aria-live="polite"></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="wrap section profile">
+  <div class="kicker"><span class="slashes"></span>Тренировочный профиль</div>
+  <h2>А если я<span class="period">…</span></h2>
+  <div class="profile-grid">
+    <div>
+      <p class="p-intro">При старте бот спросит про цель, возраст, пол, стаж и&nbsp;ограничения. Вот что меняется от&nbsp;твоих ответов.</p>
+      <div class="situations" role="group" aria-label="Выбери свою ситуацию">
+        <button data-sit="0" aria-pressed="true">Возвращаюсь после перерыва<i></i></button>
+        <button data-sit="1" aria-pressed="false">Впервые иду в зал<i></i></button>
+        <button data-sit="2" aria-pressed="false">Не все упражнения мне подходят<i></i></button>
+        <button data-sit="3" aria-pressed="false">Застрял на одном весе<i></i></button>
+      </div>
+    </div>
+    <div class="reply">
+      <div class="reply-by"><img src="assets/face.jpg" width="52" height="52" loading="lazy" alt=""><span>Александр Елисеев<small>Тренер FT online</small></span></div>
+      <div id="reply" aria-live="polite"><h3></h3><p></p></div>
+      <button class="inline" data-trial>Подобрать свою тренировку</button>
+    </div>
+  </div>
+</section>
+<section class="progress dark" id="progress">
+  <div class="prog-img"><img src="assets/detail.jpg" alt="Регулировка нагрузки тренажёра" loading="lazy" width="1536" height="1024"></div>
+  <div class="wrap prog-in">
+    <div><div class="kicker"><span class="slashes"></span>Прогрессия нагрузки</div>
+    <h2>Когда пора<br>добавить вес<span class="period">?</span></h2>
+    <p>Для каждого упражнения есть диапазон повторений. В&nbsp;этом примере&nbsp;— от&nbsp;8 до&nbsp;12. Важно, сколько раз получилось сделать чисто.</p>
+    <div class="weights" role="group" aria-label="Сравнить три занятия">
+      <button data-day="0" aria-pressed="true"><small>Занятие 1</small><span>8 раз</span></button>
+      <button data-day="1" aria-pressed="false"><small>Занятие 2</small><span>11 раз</span></button>
+      <button data-day="2" aria-pressed="false"><small>Занятие 3</small><span>13 раз</span></button>
+    </div>
+    <p class="prog-answer" id="growth" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<section id="coach" class="coach wrap section">
+  <div class="coach-pic"><img src="assets/alexander.jpg" alt="Александр Елисеев в зале" loading="lazy" width="2400" height="1600"></div>
+  <div class="coach-copy">
+    <div class="kicker"><span class="slashes"></span>Твой тренер</div>
+    <h2>Александр<br>Елисеев<span class="period">.</span></h2>
+    <p>Я тренирую людей в&nbsp;зале уже 18&nbsp;лет. В&nbsp;FT online собрал классические методики, по&nbsp;которым занимаюсь с&nbsp;учениками.</p>
+    <p>В зале я могу просто сказать: «Здесь поднажми, а&nbsp;здесь не&nbsp;спеши». В&nbsp;боте я оставил эти подсказки там, где они тебе понадобятся. Перед каждым упражнением.</p>
+    <div class="coach-more">
+      <h3>А если результат встал?</h3>
+      <p>Напиши мне. Разберём, как ты тренируешься, питаешься и&nbsp;восстанавливаешься. Такой разбор входит в&nbsp;подписку.</p>
+    </div>
+  </div>
+</section>
+<section class="review" aria-label="Отзыв">
+  <div class="wrap review-in">
+    <div class="review-by"><span class="quotes" aria-hidden="true">“</span><span>Сергей<small>Тренируется с FT online</small></span></div>
+    <blockquote>«Особенно радует, что тренировки можно адаптировать под мой уровень подготовки — бот предлагает именно те упражнения и нагрузку, которые мне нужны».</blockquote>
+  </div>
+</section>
+<section class="price dark" id="price">
+  <div class="wrap price-wrap">
+    <div class="price-main">
+      <div class="kicker"><span class="slashes"></span>Полный доступ</div>
+      <h2>Первые 10 дней<br><em>бесплатно.</em></h2>
+      <p>Попробуй тренировки в своём зале. Если захочешь продолжить, выберешь тариф в&nbsp;боте.</p>
+      <button class="btn hot" data-trial>Попробовать 10 дней бесплатно</button>
+      <span class="subtle">Без карты и автосписаний</span>
+    </div>
+    <div class="plans">
+      <div class="plan"><div>1 месяц</div><strong>1 290 ₽</strong></div>
+      <div class="plan"><div>3 месяца<small>997 ₽ в месяц</small></div><strong>2 990 ₽</strong></div>
+      <p>Всё включено с&nbsp;первого дня:</p>
+      <ul>
+        <li>Тренировки, видео техники и&nbsp;комментарии</li>
+        <li>Гид по подбору веса и&nbsp;прогрессии</li>
+        <li>Гид по питанию с&nbsp;примерами меню</li>
+        <li>Личный разбор с тренером при&nbsp;застое</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="faq section wrap" id="faq">
+  <h2>Вопросы<span class="period">.</span></h2>
+  <div>
+    <details><summary>Где проходят тренировки?</summary><p>Ты занимаешься в тренажёрном зале. План, видео и комментарии открываются в Telegram. Устанавливать отдельное приложение не нужно.</p></details>
+    <details><summary>Я совсем новичок. Мне подойдёт?</summary><p>Да. Укажи в профиле, что только начинаешь. Бот подберёт базовые упражнения. Посмотри видео тренера перед первым подходом и сверяйся с подсказками в карточке.</p></details>
+    <details><summary>А если в зале нет нужного тренажёра?</summary><p>Нажми «Заменить» в карточке. Бот предложит другой вариант упражнения с учётом профиля.</p></details>
+    <details><summary>Что делать, если плохо ловит интернет?</summary><p>Открой тренировку заранее, пока есть связь, и дождись загрузки карточек, комментариев и видео. Тогда их можно просмотреть офлайн.</p></details>
+    <details><summary>Как учитываются ограничения?</summary><p>Отметь их в профиле, чтобы бот скорректировал выбор упражнений. FT online не заменяет врача. При боли и восстановлении после травмы сначала обсуди допустимую нагрузку со специалистом.</p></details>
+    <details><summary>Саня отвечает сам?</summary><p>Для упражнений Александр заранее написал комментарии с учётом места каждого движения в занятии. Если ты регулярно тренируешься, а результат стоит на месте, можно обратиться к нему за личным разбором. Постоянного онлайн-наблюдения в подписке нет.</p></details>
+    <details><summary>Что будет через 10 дней?</summary><p>Бесплатный период закончится. Карта не привязана, автоматического списания не будет. Чтобы продолжить, выбери в Telegram месяц за 1 290 ₽ или три за 2 990 ₽.</p></details>
+  </div>
+</section>
+</main>
+<footer class="dark"><div class="wrap foot"><a href="#top" class="brand" aria-label="FT online, наверх"><svg aria-hidden="true"><use href="#monogram"/></svg><i>online</i></a><span>© 2026 FT online</span><button class="head-cta" data-trial>Начать бесплатно</button></div></footer>
+<div id="mobile-bar"><button class="btn hot" data-trial>10 дней бесплатно</button></div>
+<dialog id="story" aria-label="Демонстрация FT online">
+  <div class="story-shell">
+    <div class="story-track"></div><div class="chapters" role="group" aria-label="Кадры"></div><button class="x" data-close aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+    <div class="story-caption"><span class="kicker"></span><h3></h3><p></p></div>
+    <div class="player">
+      <button class="toggle" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
+      <input type="range" min="0" value="0" step="0.05" aria-label="Позиция просмотра">
+      <span class="elapsed"></span>
+    </div>
+  </div>
+</dialog>
+<dialog id="trial" aria-labelledby="trial-heading">
+  <div class="trial-in">
+    <button class="x" data-close aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+    <div class="kicker"><span class="slashes"></span><span id="trial-label"></span></div>
+    <h2 id="trial-heading" tabindex="-1"></h2>
+    <div id="trial-content"></div>
+    <button id="trial-back" class="inline">Назад</button>
+    <p class="trial-note">Демо прототипа. Без регистрации и оплаты. Пробный период не активируется.</p>
+  </div>
+</dialog>
+</body></html>
